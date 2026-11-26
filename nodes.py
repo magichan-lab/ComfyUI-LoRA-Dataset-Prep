@@ -23,7 +23,7 @@ class LoRADatasetPrep:
                 'source_folder': ('STRING', {'default': 'input/lora_dataset'}),
                 'output_folder': ('STRING', {'default': 'output/lora_dataset'}),
                 'trigger_word': ('STRING', {'default': 'subject'}),
-                'vlm_model_id': ('STRING', {'default': 'Qwen/Qwen3-VL-4B-Instruct'}),
+                'vlm_model_id': ('STRING', {'default': 'Qwen/Qwen3.5-9B'}),
                 'min_short_side': ('INT', {'default': 768, 'min': 128, 'max': 2048, 'step': 64}),
                 'max_long_side': ('INT', {'default': 1536, 'min': 256, 'max': 4096, 'step': 64}),
                 'upscale_mode': (['lanczos', 'upscale_model'],),
@@ -51,14 +51,14 @@ class LoRADatasetPrep:
 
     def _load_vlm(self, model_id):
         try:
-            from transformers import AutoProcessor, AutoModelForImageTextToText
+            from transformers import AutoProcessor, AutoModelForMultimodalLM
         except ImportError as exc:
             raise RuntimeError('Install requirements.txt in the ComfyUI Python environment and restart.') from exc
         processor = AutoProcessor.from_pretrained(model_id)
         # Keep the model on GPU when available; CPU is much slower.
         dtype = torch.bfloat16 if torch.cuda.is_available() and torch.cuda.is_bf16_supported() else torch.float16 if torch.cuda.is_available() else torch.float32
-        model = AutoModelForImageTextToText.from_pretrained(
-            model_id, torch_dtype=dtype, device_map='auto', low_cpu_mem_usage=True
+        model = AutoModelForMultimodalLM.from_pretrained(
+            model_id, dtype=dtype, device_map='auto', low_cpu_mem_usage=True
         ).eval()
         return processor, model
 
@@ -69,9 +69,10 @@ class LoRADatasetPrep:
             {'type': 'image', 'image': image},
             {'type': 'text', 'text': instruction},
         ]}]
+        template_kwargs = {'enable_thinking': False} if model.config.model_type == 'qwen3_5' else {}
         inputs = processor.apply_chat_template(
             messages, tokenize=True, add_generation_prompt=True, return_dict=True,
-            return_tensors='pt'
+            return_tensors='pt', **template_kwargs
         )
         device = next(model.parameters()).device
         inputs = {k: v.to(device) if hasattr(v, 'to') else v for k, v in inputs.items()}

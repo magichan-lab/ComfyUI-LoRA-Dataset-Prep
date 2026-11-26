@@ -2,7 +2,7 @@
 
 English | [日本語](README.ja.md)
 
-A ComfyUI custom node that batch processes an image folder to produce images and matching captions for LoRA training. It adjusts the short and long sides of images to specified limits and can use a ComfyUI upscale model (such as RealESRGAN) when needed. Captions are generated from the original images with Qwen3-VL, with the description tailored to the selected training focus.
+A ComfyUI custom node that batch processes an image folder to produce images and matching captions for LoRA training. It adjusts the short and long sides of images to specified limits and can use a ComfyUI upscale model (such as RealESRGAN) when needed. Captions are generated from the original images with Qwen3.5-9B by default, with the description tailored to the selected training focus.
 
 ## Repository structure
 
@@ -25,7 +25,7 @@ ComfyUI-LoRA-Dataset-Prep/
 
 After the repository is published, you can search for **ComfyUI LoRA Dataset Prep** in ComfyUI Manager and install it. Before it is published to the Registry, clone this repository into `ComfyUI/custom_nodes/` and run `pip install -r requirements.txt` in the same Python environment as ComfyUI. Restart ComfyUI after installation.
 
-To use an upscale model, place a compatible `.pth` model in `ComfyUI/models/upscale_models/`. Models are not included in this repository. The Qwen3-VL model is downloaded from Hugging Face on the first run. Check each model distributor's license and terms of use.
+To use an upscale model, place a compatible `.pth` model in `ComfyUI/models/upscale_models/`. Models are not included in this repository. Qwen3.5-9B is downloaded from Hugging Face on the first run. Check each model distributor's license and terms of use.
 
 ## Usage
 

@@ -2,7 +2,7 @@
 
 [English](README.md) | 日本語
 
-ComfyUI で画像フォルダーを一括処理し、LoRA 学習用の画像と同名のキャプションを生成するカスタムノードです。画像の短辺・長辺を指定範囲に調整し、必要な場合は ComfyUI のアップスケールモデル（RealESRGAN など）を使用します。キャプションは Qwen3-VL を使って元画像から作成し、学習対象に応じて記述の重点を切り替えられます。
+ComfyUI で画像フォルダーを一括処理し、LoRA 学習用の画像と同名のキャプションを生成するカスタムノードです。画像の短辺・長辺を指定範囲に調整し、必要な場合は ComfyUI のアップスケールモデル（RealESRGAN など）を使用します。キャプションは既定で Qwen3.5-9B を使って元画像から作成し、学習対象に応じて記述の重点を切り替えられます。
 
 ## リポジトリ構成
 
@@ -25,7 +25,7 @@ ComfyUI-LoRA-Dataset-Prep/
 
 リポジトリ公開後、ComfyUI Manager から **ComfyUI LoRA Dataset Prep** を検索してインストールできます。Registry へ公開する前は、`ComfyUI/custom_nodes/` にこのリポジトリをクローンし、ComfyUI と同じ Python 環境で `pip install -r requirements.txt` を実行してください。インストール後に ComfyUI を再起動します。
 
-アップスケールモデルを使う場合は、対応する `.pth` モデルを `ComfyUI/models/upscale_models/` に配置します。モデル自体はこのリポジトリに含まれません。Qwen3-VL モデルは初回実行時に Hugging Face から取得されます。モデルのライセンスと利用条件は各配布元で確認してください。
+アップスケールモデルを使う場合は、対応する `.pth` モデルを `ComfyUI/models/upscale_models/` に配置します。モデル自体はこのリポジトリに含まれません。Qwen3.5-9B は初回実行時に Hugging Face から取得されます。モデルのライセンスと利用条件は各配布元で確認してください。
 
 ## 使い方
 
