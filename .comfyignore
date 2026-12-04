@@ -1,0 +1,25 @@
+# Development and repository files are not needed by the installed node.
+.git/
+.github/
+.agents/
+.codex/
+.aws/
+.gitignore
+.comfyignore
+docs/
+test_*.py
+
+# Local Python environments and generated files.
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+
+# Local datasets and model weights must not enter a release archive.
+input/
+output/
+*.safetensors
+*.ckpt
+*.pth
+*.pt
