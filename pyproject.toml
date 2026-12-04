@@ -1,6 +1,6 @@
 [project]
 name = "comfyui-lora-dataset-prep"
-version = "0.1.0"
+version = "1.0.0RC1"
 description = "Batch upscale images and generate matching LoRA training captions in ComfyUI"
 readme = "README.md"
 requires-python = ">=3.10"
